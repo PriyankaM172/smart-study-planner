@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Planner</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Study workspace</p>
+      <h1>Smart Study Planner</h1>
+    </div>
+    <div class="header-actions">
+      <button id="loadSampleBtn" class="button secondary" type="button">Load sample</button>
+      <button id="clearDataBtn" class="button danger" type="button">Clear data</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="planner-panel" aria-labelledby="taskFormTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Phase 1</p>
+          <h2 id="taskFormTitle">Task Management</h2>
+        </div>
+        <span id="completionBadge" class="metric-pill">0% complete</span>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <input type="hidden" id="taskId">
+        <label>
+          Subject
+          <input id="subject" name="subject" type="text" placeholder="DSA" required>
+        </label>
+        <label>
+          Topic
+          <input id="topic" name="topic" type="text" placeholder="Trees" required>
+        </label>
+        <label>
+          Priority
+          <select id="priority" name="priority" required>
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+        <label>
+          Deadline
+          <input id="deadline" name="deadline" type="date" required>
+        </label>
+        <label>
+          Estimated study time
+          <input id="estimatedTime" name="estimatedTime" type="number" min="5" step="5" value="25" required>
+        </label>
+        <div class="form-actions">
+          <button class="button primary" type="submit">Save task</button>
+          <button id="cancelEditBtn" class="button secondary hidden" type="button">Cancel edit</button>
+        </div>
+      </form>
+
+      <div class="table-toolbar">
+        <input id="taskSearch" type="search" placeholder="Search subject or topic">
+        <select id="priorityFilter" aria-label="Filter by priority">
+          <option value="All">All priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Subject</th>
+              <th>Topic</th>
+              <th>Priority</th>
+              <th>Deadline</th>
+              <th>Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyTasks" class="empty-state">No tasks yet. Add your first study task above.</p>
+    </section>
+
+    <section class="pomodoro-panel" aria-labelledby="pomodoroTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Phase 2</p>
+          <h2 id="pomodoroTitle">Pomodoro Tracker</h2>
+        </div>
+        <span id="timerMode" class="metric-pill">Focus</span>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button id="startTimerBtn" class="button primary" type="button">Start</button>
+        <button id="pauseTimerBtn" class="button secondary" type="button">Pause</button>
+        <button id="resetTimerBtn" class="button secondary" type="button">Reset</button>
+      </div>
+
+      <div class="timer-settings">
+        <label>
+          Focus minutes
+          <input id="focusMinutes" type="number" min="1" max="120" value="25">
+        </label>
+        <label>
+          Break minutes
+          <input id="breakMinutes" type="number" min="1" max="60" value="5">
+        </label>
+      </div>
+
+      <div class="today-summary">
+        <div>
+          <span id="todaySessions">0</span>
+          <p>Focus sessions today</p>
+        </div>
+        <div>
+          <span id="todayFocusTime">0 min</span>
+          <p>Total focus time</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-panel" aria-labelledby="dashboardTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Analytics</p>
+          <h2 id="dashboardTitle">Dashboard</h2>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article>
+          <span id="completionRate">0%</span>
+          <p>Completion rate</p>
+        </article>
+        <article>
+          <span id="studyStreak">0 days</span>
+          <p>Daily study streak</p>
+        </article>
+        <article>
+          <span id="mostProductiveSubject">None</span>
+          <p>Most productive subject</p>
+        </article>
+        <article>
+          <span id="peakStudyTime">No sessions</span>
+          <p>Peak study time</p>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card">
+          <h3>Subject-wise performance</h3>
+          <canvas id="subjectChart" height="240"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>Weekly productivity trend</h3>
+          <canvas id="weeklyChart" height="240"></canvas>
+        </article>
+      </div>
+
+      <article class="insights-card">
+        <h3>Smart insights</h3>
+        <ul id="insightsList"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pomodoro.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

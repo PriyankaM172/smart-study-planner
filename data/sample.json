@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    {
+      "subject": "DSA",
+      "topic": "Trees",
+      "completed": true,
+      "studyTime": 45,
+      "date": "2026-06-12"
+    },
+    {
+      "subject": "DBMS",
+      "topic": "Transactions",
+      "completed": true,
+      "studyTime": 35,
+      "date": "2026-06-11"
+    },
+    {
+      "subject": "OS",
+      "topic": "Scheduling",
+      "completed": true,
+      "studyTime": 50,
+      "date": "2026-06-10"
+    },
+    {
+      "subject": "CN",
+      "topic": "Routing",
+      "completed": true,
+      "studyTime": 30,
+      "date": "2026-06-09"
+    }
+  ]
+}
